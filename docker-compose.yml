@@ -1,0 +1,63 @@
+
+services:
+  opensearch-0:
+    image: opensearchproject/opensearch:${OPENSEARCH_VERSION:-latest}
+    container_name: opensearch-0
+    environment:
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: ${OPENSEARCH_PASSWORD}
+    volumes:
+      - opensearch-data-0:/usr/share/opensearch/data
+      - ./opensearch-0.yml:/usr/share/opensearch/config/opensearch.yml
+    ports:
+      - 9200:9200
+      - 9600:9600
+    networks:
+      - opensearch-net
+  opensearch-1:
+    image: opensearchproject/opensearch:${OPENSEARCH_VERSION:-latest}
+    container_name: opensearch-1
+    environment:
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: ${OPENSEARCH_PASSWORD}
+    volumes:
+      - opensearch-data-1:/usr/share/opensearch/data
+      - ./opensearch-1.yml:/usr/share/opensearch/config/opensearch.yml
+    ports:
+      - 9201:9200
+      - 9601:9600
+    networks:
+      - opensearch-net
+  opensearch-2:
+    image: opensearchproject/opensearch:${OPENSEARCH_VERSION:-latest}
+    container_name: opensearch-2
+    environment:
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: ${OPENSEARCH_PASSWORD}
+    volumes:
+      - opensearch-data-2:/usr/share/opensearch/data
+      - ./opensearch-2.yml:/usr/share/opensearch/config/opensearch.yml
+    ports:
+      - 9202:9200
+      - 9602:9600
+    networks:
+      - opensearch-net
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:${OPENSEARCH_DASHBOARDS_VERSION:-latest}
+    container_name: opensearch-dashboards
+    ports:
+      - 5601:5601
+    volumes:
+      - ./opensearch_dashboards.yml:/usr/share/opensearch-dashboards/config/opensearch_dashboards.yml
+    networks:
+      - opensearch-net
+    environment:
+      OPENSEARCH_DASHBOARD_PASSWORD: ${OPENSEARCH_DASHBOARD_PASSWORD}
+volumes:
+  opensearch-data-0:
+  opensearch-data-1:
+  opensearch-data-2:
+networks:
+  opensearch-net:
+    driver: bridge
+
