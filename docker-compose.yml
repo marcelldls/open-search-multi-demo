@@ -1,4 +1,4 @@
-
+# https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#sample-docker-composeyml
 services:
   opensearch-0:
     image: opensearchproject/opensearch:${OPENSEARCH_VERSION:-latest}
@@ -6,9 +6,21 @@ services:
     environment:
       OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
       OPENSEARCH_INITIAL_ADMIN_PASSWORD: ${OPENSEARCH_PASSWORD}
+    ulimits:
+      memlock:  # how much memory a process is allowed to lock into RAM so the kernel will never swap it out.
+        soft: -1
+        hard: -1
+      nofile:  # how many file descriptors the process may have open at once.
+        soft: 65536
+        hard: 65536
     volumes:
-      - opensearch-data-0:/usr/share/opensearch/data
+      - opensearch-data:/usr/share/opensearch/data  # Use the single node config to demonstrate migration
       - ./opensearch-0.yml:/usr/share/opensearch/config/opensearch.yml
+      # - ./root-ca.pem:/usr/share/opensearch/config/root-ca.pem
+      # - ./admin.pem:/usr/share/opensearch/config/admin.pem
+      # - ./admin-key.pem:/usr/share/opensearch/config/admin-key.pem
+      # - ./node1.pem:/usr/share/opensearch/config/node1.pem
+      # - ./node1-key.pem:/usr/share/opensearch/config/node1-key.pem
     ports:
       - 9200:9200
       - 9600:9600
@@ -20,9 +32,21 @@ services:
     environment:
       OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
       OPENSEARCH_INITIAL_ADMIN_PASSWORD: ${OPENSEARCH_PASSWORD}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
     volumes:
       - opensearch-data-1:/usr/share/opensearch/data
       - ./opensearch-1.yml:/usr/share/opensearch/config/opensearch.yml
+      # - ./root-ca.pem:/usr/share/opensearch/config/root-ca.pem
+      # - ./admin.pem:/usr/share/opensearch/config/admin.pem
+      # - ./admin-key.pem:/usr/share/opensearch/config/admin-key.pem
+      # - ./node1.pem:/usr/share/opensearch/config/node1.pem
+      # - ./node1-key.pem:/usr/share/opensearch/config/node1-key.pem
     ports:
       - 9201:9200
       - 9601:9600
@@ -34,9 +58,21 @@ services:
     environment:
       OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
       OPENSEARCH_INITIAL_ADMIN_PASSWORD: ${OPENSEARCH_PASSWORD}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
     volumes:
       - opensearch-data-2:/usr/share/opensearch/data
       - ./opensearch-2.yml:/usr/share/opensearch/config/opensearch.yml
+      # - ./root-ca.pem:/usr/share/opensearch/config/root-ca.pem
+      # - ./admin.pem:/usr/share/opensearch/config/admin.pem
+      # - ./admin-key.pem:/usr/share/opensearch/config/admin-key.pem
+      # - ./node1.pem:/usr/share/opensearch/config/node1.pem
+      # - ./node1-key.pem:/usr/share/opensearch/config/node1-key.pem
     ports:
       - 9202:9200
       - 9602:9600
@@ -54,7 +90,7 @@ services:
     environment:
       OPENSEARCH_DASHBOARD_PASSWORD: ${OPENSEARCH_DASHBOARD_PASSWORD}
 volumes:
-  opensearch-data-0:
+  opensearch-data:
   opensearch-data-1:
   opensearch-data-2:
 networks:
