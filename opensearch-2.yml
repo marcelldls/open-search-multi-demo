@@ -5,6 +5,7 @@ node.roles: [cluster_manager, data, ingest]
 
 network.host: 0.0.0.0
 http.port: 9200
+bootstrap.memory_lock: true
 
 discovery.seed_hosts:
   - opensearch-0
